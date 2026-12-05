@@ -1,0 +1,14 @@
+import {useRef,useState} from 'react';
+import {gsap,Flip,ScrollTrigger,useGSAP} from '../../animation';
+const stories=[
+ {name:'Ramesh',label:'Rajahmundry experience',quote:'I signed up for the Kolors weight loss program, and the results were fantastic. Grateful for the excellent support from their Rajahmundry branch.'},
+ {name:'Priya Ranganathan',label:'Personal care',quote:'Ambika and Afreen were excellent.'},
+ {name:'Samhitha Budimala',label:'Care and service',quote:'Kolors gave me excellent service.'},
+];
+export function StoryStack(){const root=useRef(null),cardRefs=useRef([]),layout=useRef(null),busy=useRef(false);const [expanded,setExpanded]=useState(false),[active,setActive]=useState(0);
+ const {contextSafe}=useGSAP(()=>{}, {scope:root});
+ const select=contextSafe(index=>{if(busy.current)return;layout.current=Flip.getState(cardRefs.current);setActive(index);setExpanded(true)});
+ const collapse=contextSafe(()=>{if(busy.current)return;layout.current=Flip.getState(cardRefs.current);setExpanded(false)});
+ useGSAP(()=>{if(!layout.current)return;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;busy.current=true;const animation=Flip.from(layout.current,{duration:reduced?0:.8,ease:'power3.inOut',absolute:true,scale:true,nested:true,onComplete:()=>{busy.current=false;ScrollTrigger.refresh()},onInterrupt:()=>{busy.current=false}});layout.current=null;return()=>{animation.kill();busy.current=false}},{dependencies:[expanded,active],scope:root});
+ return <section className="stories-section section-pad" id="stories" ref={root}><div className="container"><div className="section-head"><p className="eyebrow">Client stories</p><h2>Their experiences.<br/><em>Their own words.</em></h2><p>Personal perspectives on the Kolors care journey.</p></div><div className="story-layout"><div className="story-aside"><span className="quote-symbol">“</span><h3>Every story<br/>is individual.</h3><p>{expanded?'Select another card to read their story.':'Select a card to unfold the stories.'}</p><button className="text-link" onClick={collapse} disabled={!expanded}>Return to the stack</button></div><div className={`story-stage ${expanded?'expanded':''}`} aria-label="Client testimonial cards">{stories.map((story,i)=><button type="button" key={story.name} ref={el=>{cardRefs.current[i]=el}} className={`story-card ${expanded&&active===i?'featured':''}`} style={{'--card-index':i}} aria-pressed={expanded&&active===i} onClick={()=>select(i)}><span className="story-quote" aria-hidden="true">“</span><blockquote>{story.quote}</blockquote><strong>{story.name}</strong><span className="story-label">{story.label}</span></button>)}</div></div><div className="story-disclaimer"><p>Experiences and outcomes vary from person to person.</p><a href="#contact" className="button outline">Talk to our team</a></div></div></section>
+}
