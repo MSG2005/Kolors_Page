@@ -453,3 +453,73 @@ iframe {
     transform: none !important;
   }
 }
+/* Stronger, clearly visible background ribbons. */
+.moh-motion-bg {
+  z-index: 0;
+}
+
+.moh-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.moh-ribbon {
+  width: 155%;
+  height: 260px;
+  left: -25%;
+  border-radius: 50%;
+  will-change: transform, opacity;
+
+  background: linear-gradient(
+    180deg,
+    transparent 20%,
+    rgba(21, 174, 137, 0.08) 34%,
+    rgba(38, 215, 168, 0.35) 44%,
+    rgba(117, 255, 209, 0.85) 50%,
+    rgba(38, 215, 168, 0.3) 56%,
+    transparent 72%
+  );
+}
+
+.moh-ribbon-1 {
+  bottom: -25px;
+  rotate: -12deg;
+}
+
+.moh-ribbon-2 {
+  bottom: 100px;
+  left: -15%;
+  rotate: 14deg;
+}
+
+.moh-ribbon-3 {
+  bottom: 190px;
+  left: 5%;
+  rotate: -20deg;
+}
+
+@media (max-width: 900px) {
+  .moh-ribbon {
+    width: 200%;
+    left: -50%;
+    height: 220px;
+  }
+
+  .moh-ribbon-1 {
+    bottom: 0;
+  }
+
+  .moh-ribbon-2 {
+    bottom: 140px;
+  }
+
+  .moh-ribbon-3 {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moh-ribbon {
+    will-change: auto;
+  }
+}
