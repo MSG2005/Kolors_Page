@@ -1,214 +1,46 @@
 import { useRef } from 'react';
 import { CalendarDays, Captions, Ticket } from 'lucide-react';
-import { gsap, useGSAP } from '../../animation';
+import {gsap,ScrollTrigger,useGSAP} from '../../animation';
 
 export function EpisodeHero() {
   const root = useRef(null);
-  const ribbons = useRef([]);
-
   useGSAP(() => {
     const media = gsap.matchMedia();
-
-    media.add(
-      {
-        mobile: '(max-width: 900px)',
-        desktop: '(min-width: 901px)',
-        reduced: '(prefers-reduced-motion: reduce)'
-      },
-      context => {
-        const { mobile, reduced } = context.conditions;
-
-        // Keep a static background for reduced-motion visitors.
-        if (reduced) return;
-
-        const layers = ribbons.current.filter(Boolean);
-        const amount = mobile ? 0.5 : 1;
-
-        const settings = [
-  {
-    x: 110,
-    y: -45,
-    rotation: 4,
-    duration: 12,
-    opacity: 0.5
-  },
-  {
-    x: -90,
-    y: 40,
-    rotation: -4,
-    duration: 15,
-    opacity: 0.4
-  },
-  {
-    x: 75,
-    y: -35,
-    rotation: 3,
-    duration: 18,
-    opacity: 0.3
-  }
-];
-
-        const animations = layers
-          .filter((layer, index) => !mobile || index < 2)
-          .map((layer, index) => {
-            const setting = settings[index];
-
-            return gsap.fromTo(
-              layer,
-              {
-                x: -setting.x * amount,
-                y: -setting.y * amount,
-                rotation: -setting.rotation,
-                opacity: setting.opacity * 0.65
-              },
-              {
-                x: setting.x * amount,
-                y: setting.y * amount,
-                rotation: setting.rotation,
-                opacity: setting.opacity,
-                duration: setting.duration,
-                ease: 'sine.inOut',
-                repeat: -1,
-                yoyo: true,
-                paused: true
-              }
-            );
-          });
-
-        let visible = false;
-
-        const updatePlayback = () => {
-          const shouldPlay = visible && !document.hidden;
-
-          animations.forEach(animation => {
-            if (shouldPlay) {
-              animation.play();
-            } else {
-              animation.pause();
-            }
-          });
-        };
-
-        const observer = new IntersectionObserver(
-          entries => {
-            visible = entries[0].isIntersecting;
-            updatePlayback();
-          },
-          { threshold: 0 }
-        );
-
-        observer.observe(root.current);
-
-        document.addEventListener(
-          'visibilitychange',
-          updatePlayback
-        );
-
-        return () => {
-          observer.disconnect();
-
-          document.removeEventListener(
-            'visibilitychange',
-            updatePlayback
-          );
-
-          animations.forEach(animation => animation.kill());
-        };
-      }
-    );
-
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      const context = gsap.context(() => {
+        gsap.from('.moh-reveal', { y: 26, autoAlpha: 0, duration: .9, stagger: .11, ease: 'power3.out', clearProps: 'transform,opacity,visibility' });
+        gsap.from('.moh-portrait', { y: 35, autoAlpha: 0, duration: 1.25, delay: .2, ease: 'power2.out', clearProps: 'transform,opacity,visibility' });
+        gsap.to('.moh-aura', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 1 } });
+      }, root);
+      return () => context.revert();
+    });
     return () => media.revert();
-  }, { scope: root });
-
+  }, {scope:root});
   return (
-    <section
-      ref={root}
-      id="episode"
-      className="moh-hero"
-      aria-labelledby="moh-title"
-    >
-      {/* Decorative background only */}
-      <div className="moh-motion-bg" aria-hidden="true">
-        <div className="moh-motion-glow" />
-
-        {[0, 1, 2].map(index => (
-          <div
-            key={index}
-            className={`moh-ribbon moh-ribbon-${index + 1}`}
-            ref={element => {
-              ribbons.current[index] = element;
-            }}
-          />
-        ))}
-      </div>
-
+    <section ref={root} id="episode" className="moh-hero" aria-labelledby="moh-title">
+      <div className="moh-aura" aria-hidden="true"><span /><span /><span /></div>
       <div className="moh-shell">
         <div className="moh-stage">
           <div className="moh-copy">
-            <p className="moh-eyebrow">
-              Molecules of Hope <span>·</span> Featuring Kolors
-            </p>
-
-            <h1 id="moh-title">
-              The power
-              <br />
-              to <em>transform.</em>
-            </h1>
-
-            <p className="moh-description">
-              Blending science with personalised programs to help
-              people take charge of their health and well-being.
-            </p>
-
-            <div className="moh-actions">
-              <span className="moh-release">
-                Coming 11 December
-              </span>
-
-              <span className="moh-platform">
-                On JioHotstar
-              </span>
+            <p className="moh-eyebrow moh-reveal">Molecules of Hope <span>·</span> Featuring Kolors</p>
+            <h1 id="moh-title" className="moh-reveal">The power<br />to <em>transform.</em></h1>
+            <p className="moh-description moh-reveal">Blending science with personalised programs to help people take charge of their health and well-being.</p>
+            <div className="moh-actions moh-reveal">
+              <span className="moh-release">Coming 11 December</span>
+              <span className="moh-platform">On JioHotstar</span>
             </div>
-
-            <p className="moh-time">
-              Release time to be announced.
-            </p>
+            <p className="moh-time moh-reveal">Release time to be announced.</p>
           </div>
-
           <div className="moh-portrait" aria-hidden="true">
-            <img
-              src={`${import.meta.env.BASE_URL}img/hero-woman-cutout.png`}
-              alt=""
-              fetchPriority="high"
-              width="1144"
-              height="1375"
-            />
+            <img src={`${import.meta.env.BASE_URL}img/hero-woman-cutout.png`} alt="" fetchPriority="high" width="1144" height="1375" />
           </div>
         </div>
-
-        <div
-          className="moh-meta"
-          aria-label="Episode viewing information"
-        >
-          <div>
-            <CalendarDays aria-hidden="true" />
-            <span>11 December 2026</span>
-          </div>
-
-          <div>
-            <Captions aria-hidden="true" />
-            <span>English audio</span>
-          </div>
-
-          <div>
-            <Ticket aria-hidden="true" />
-            <span>No subscription required</span>
-          </div>
+        <div className="moh-meta moh-reveal" aria-label="Episode viewing information">
+          <div><CalendarDays aria-hidden="true"/><span>11 December 2026</span></div>
+          <div><Captions aria-hidden="true"/><span>English audio</span></div>
+          <div><Ticket aria-hidden="true"/><span>No subscription required</span></div>
         </div>
-
-        <p className="moh-scroll-caption">
-          Scroll to discover
-        </p>
+        <p className="moh-scroll-caption">Scroll to discover</p>
       </div>
     </section>
   );
