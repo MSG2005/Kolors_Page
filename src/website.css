@@ -321,3 +321,135 @@ iframe {
     overflow-wrap: anywhere;
   }
 }
+/* Animated navy and emerald hero background */
+
+.moh-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #221e50;
+}
+
+/* All decorative effects stay behind the content. */
+.moh-motion-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 95% 15%,
+      rgba(22, 110, 87, 0.75),
+      transparent 55%
+    ),
+    linear-gradient(
+      115deg,
+      #221e50 0%,
+      #192b40 58%,
+      #164f49 100%
+    );
+}
+
+.moh-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* Static atmospheric shading: never animated. */
+.moh-motion-glow {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 85% 65%,
+      rgba(43, 141, 114, 0.2),
+      transparent 48%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(34, 30, 80, 0.38),
+      transparent 75%
+    );
+}
+
+/* Soft ribbon edges come from static gradients.
+   GSAP animates only transform and opacity. */
+.moh-ribbon {
+  position: absolute;
+  width: 145%;
+  height: 48%;
+  left: -22%;
+  border-radius: 50%;
+  transform-origin: center;
+  pointer-events: none;
+
+  background: linear-gradient(
+    180deg,
+    transparent 30%,
+    rgba(43, 141, 114, 0.08) 43%,
+    rgba(78, 235, 181, 0.65) 49%,
+    rgba(32, 180, 144, 0.24) 55%,
+    transparent 70%
+  );
+}
+
+.moh-ribbon-1 {
+  bottom: -7%;
+  opacity: 0.12;
+  rotate: -12deg;
+}
+
+.moh-ribbon-2 {
+  bottom: 6%;
+  left: -12%;
+  opacity: 0.1;
+  rotate: 13deg;
+
+  background: linear-gradient(
+    180deg,
+    transparent 30%,
+    rgba(43, 141, 114, 0.1) 44%,
+    rgba(67, 213, 190, 0.55) 50%,
+    rgba(36, 158, 142, 0.2) 57%,
+    transparent 72%
+  );
+}
+
+.moh-ribbon-3 {
+  bottom: 14%;
+  left: 10%;
+  width: 125%;
+  opacity: 0.08;
+  rotate: -24deg;
+}
+
+/* Lighter animation on tablet and mobile. */
+@media (max-width: 900px) {
+  .moh-ribbon {
+    width: 190%;
+    left: -45%;
+    height: 38%;
+  }
+
+  .moh-ribbon-1 {
+    bottom: -2%;
+  }
+
+  .moh-ribbon-2 {
+    bottom: 12%;
+  }
+
+  .moh-ribbon-3 {
+    display: none;
+  }
+}
+
+/* Static decorative background when motion is reduced. */
+@media (prefers-reduced-motion: reduce) {
+  .moh-ribbon {
+    transform: none !important;
+  }
+}
