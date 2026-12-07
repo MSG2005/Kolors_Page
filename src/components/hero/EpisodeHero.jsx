@@ -25,28 +25,28 @@ export function EpisodeHero() {
         const amount = mobile ? 0.5 : 1;
 
         const settings = [
-          {
-            x: 36,
-            y: -24,
-            rotation: 2,
-            duration: 22,
-            opacity: 0.16
-          },
-          {
-            x: -32,
-            y: 20,
-            rotation: -2,
-            duration: 26,
-            opacity: 0.13
-          },
-          {
-            x: 24,
-            y: -18,
-            rotation: 1.5,
-            duration: 19,
-            opacity: 0.1
-          }
-        ];
+  {
+    x: 110,
+    y: -45,
+    rotation: 4,
+    duration: 12,
+    opacity: 0.5
+  },
+  {
+    x: -90,
+    y: 40,
+    rotation: -4,
+    duration: 15,
+    opacity: 0.4
+  },
+  {
+    x: 75,
+    y: -35,
+    rotation: 3,
+    duration: 18,
+    opacity: 0.3
+  }
+];
 
         const animations = layers
           .filter((layer, index) => !mobile || index < 2)
