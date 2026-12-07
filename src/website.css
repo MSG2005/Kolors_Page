@@ -297,3 +297,27 @@ iframe {
     margin-top: 28px;
   }
 }
+@media (max-width: 640px) {
+  .stories-section .story-scroll {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .stories-section .story-scroll-group {
+    gap: 24px;
+    padding-right: 24px;
+  }
+
+  .stories-section .story-scroll-card {
+    width: var(--story-card-width, 280px);
+    min-width: 0;
+    max-width: none;
+    flex: 0 0 var(--story-card-width, 280px);
+    box-sizing: border-box;
+  }
+
+  .stories-section .story-scroll-card blockquote {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
